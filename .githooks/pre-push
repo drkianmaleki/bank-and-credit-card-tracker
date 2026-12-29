@@ -1,0 +1,11 @@
+#!/bin/sh
+# Runs every check before Git sends anything to GitHub (about 20 seconds).
+# If a check fails, nothing is sent.
+#
+#   Turn it on once, in this folder:      git config core.hooksPath .githooks
+#   Skip it for one push (not advised):   git push --no-verify
+#
+# GitHub runs the same checks again on every push and pull request, so this is
+# a courtesy to you: you hear about a problem in seconds, on your own machine.
+echo "Running every check before the push (about 20 seconds)..."
+exec node scripts/run-all.cjs

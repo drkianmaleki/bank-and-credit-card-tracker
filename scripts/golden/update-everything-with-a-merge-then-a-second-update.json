@@ -1,0 +1,61 @@
+{
+  "scenario": "update everything with a merge, then a second update",
+  "tabs": {
+    "Accounts": [
+      ["account_note","nickname","type","person","category","apr","credit_limit","link","include","balance","institution","account_name","bridge_status","last_updated","account_id"],
+      ["main account","Alpha Checking","Checking","Jude","Daily",0.02,"","alpha.example/login",true,1250.5,"Alpha Bank","CHECKING (1111)","=IF(TODAY()-DATE(2026,11,28)>1,\"Error\",\"\")","2026-11-28T10:00:00.000Z","ACT-alpha-chk"],
+      ["","Alpha Savings","Savings","Jude","","","","",true,5000,"Alpha Bank","SAVINGS (2222)","=IF(TODAY()-DATE(2026,11,28)>1,\"Error\",\"\")","2026-11-28T10:00:00.000Z","ACT-alpha-sav"],
+      ["","Beta Card","Credit card","Lorena","","",5000,"",true,-260.75,"Beta Credit Union","REWARDS VISA (3333)","=IF(TODAY()-DATE(2026,11,28)>1,\"Error\",\"\")","2026-11-28T10:00:00.000Z","ACT-beta-card"],
+      ["","Gamma Card","Credit card","Jude","","","","",true,-870,"Gamma Bank","CASH BACK (4444)","=IF(TODAY()-DATE(2026,8,16)>1,\"Error\",\"\")","2026-08-16T15:00:00.000Z","ACT-gamma-card"],
+      ["","Rent","Other","House","","","","",true,-1500,"The Landlord","","M","2026-07-07T12:00:00.000Z","manual-0001"],
+      ["pays the bills","Delta Checking","Checking","Jude","","","","",true,12,"Delta Bank","CHK (5555)","=IF(TODAY()-DATE(2026,11,28)>1,\"Error\",\"\")","2026-11-28T10:00:00.000Z","ACT-delta-new"]
+    ],
+    "Balance": [
+      ["date","account_id","account_name","balance"],
+      ["2026-11-01T14:00:00.000Z","ACT-alpha-chk","CHECKING (1111)",1000],
+      ["2026-11-01T14:00:00.000Z","ACT-gamma-card","CASH BACK (4444)",-870],
+      ["2026-10-20T14:00:00.000Z","ACT-delta-new","CHECKING (5555)",10],
+      ["2026-11-24T14:00:00.000Z","ACT-delta-new","CHK (5555)",11],
+      ["2026-11-28T14:00:00.000Z","ACT-alpha-chk","CHECKING (1111)",1250.5],
+      ["2026-11-28T14:00:00.000Z","ACT-alpha-sav","SAVINGS (2222)",5000],
+      ["2026-11-28T14:00:00.000Z","ACT-beta-card","REWARDS VISA (3333)",-260.75],
+      ["2026-11-28T14:00:00.000Z","ACT-delta-new","CHK (5555)",12]
+    ],
+    "Dashboard": [
+      ["","","","","","","","Budget",3000],
+      ["","","","","","","","Total Planned","=SUM(I7:I12)"],
+      ["","","","","","","","Remaining","=I1-I2"],
+      [],
+      [],
+      ["Bridge status","Nickname","Person","Type","limit (apr)","Min payment","Statement Balance","Balance","Planned","Institution","account_id","Note","Extra"],
+      ["=IF(TODAY()-DATE(2026,11,28)>1,\"Error\",\"\")","Alpha Checking","Jude","Checking","(2%)","","",1250.5,"","Alpha Bank","ACT-alpha-chk","main account"],
+      ["=IF(TODAY()-DATE(2026,11,28)>1,\"Error\",\"\")","Delta Checking","Jude","Checking","",20,"",12,100,"Delta Bank","ACT-delta-new","pays the bills",15],
+      ["=IF(TODAY()-DATE(2026,8,16)>1,\"Error\",\"\")","Gamma Card","Jude","Credit card","","","",-870,"","Gamma Bank","ACT-gamma-card"],
+      ["=IF(TODAY()-DATE(2026,11,28)>1,\"Error\",\"\")","Beta Card","Lorena","Credit card","5,000",21,"",-260.75,101,"Beta Credit Union","ACT-beta-card"],
+      ["M","Rent","House","Other","","","",-1500,"","The Landlord","manual-0001"],
+      ["=IF(TODAY()-DATE(2026,11,28)>1,\"Error\",\"\")","Alpha Savings","Jude","Savings","","","",5000,"","Alpha Bank","ACT-alpha-sav"]
+    ],
+    "Transaction": [
+      ["posted","nickname","amount","description","payee","memo","pending","account_id","transaction_id"],
+      ["2026-11-01T17:00:00.000Z","Alpha Checking",-9,"Old purchase","","",false,"ACT-alpha-chk","TRN-old"],
+      ["2026-10-20T17:00:00.000Z","Delta Checking",-20,"Rent share","","",false,"ACT-delta-new","TRN-D1"],
+      ["2026-11-25T17:00:00.000Z","Delta Checking",-7,"Lunch","","",false,"ACT-delta-new","TRN-D2"],
+      ["2026-11-20T18:00:00.000Z","Alpha Checking",-5,"Coffee","","",false,"ACT-alpha-chk","TRN-1"],
+      ["2026-11-26T18:00:00.000Z","Alpha Checking",-42.1,"Groceries","","",false,"ACT-alpha-chk","TRN-2"],
+      ["2026-11-27T12:00:00.000Z","Beta Card",-10,"Streaming","","",false,"ACT-beta-card","TRN-3"]
+    ]
+  },
+  "books": {},
+  "props": {
+    "ACCOUNTS_BASELINE": "1",
+    "ACCOUNTS_BASELINE_0": "{\"at\":\"2026-11-28T14:00:00.000Z\",\"rows\":[[\"ACT-alpha-chk\",\"Alpha Checking\"],[\"ACT-alpha-sav\",\"Alpha Savings\"],[\"ACT-beta-card\",\"Beta Card\"],[\"ACT-gamma-card\",\"Gamma Card\"],[\"manual-0001\",\"Rent\"],[\"ACT-delta-new\",\"Delta Checking\"]]}",
+    "SIMPLEFIN_BRIDGES": "[{\"id\":\"b1\",\"host\":\"bridge.test\",\"added\":\"\",\"accounts\":6,\"lastOk\":\"2026-11-28T14:00:00.000Z\"}]",
+    "SIMPLEFIN_URL_b1": "https://testuser:testpass@bridge.test/simplefin"
+  },
+  "alerts": [
+    "Same account, new id (1) :: One account came back from the bridges under a new id, so it is in the sheet twice: your row, which stopped updating, and a new row with no nickname.\n\n  Delta Checking  \u2192  CHK (5555)\n\nMerge them into one row?\n\nYES - your row keeps its nickname and everything you typed, and takes the new id and the live balance. Its history, transactions and chart colour move with it. The new row is removed.\n\nNO - nothing changes, and you are asked again at the next update. If one of these is NOT the same account, answer No and give its new row a nickname: it is then left alone.\n\nThere is no undo button. File > Version history can bring the sheet back.",
+    "Update everything complete :: Merged 1 account that had come back under a new id.\n\nNOT UPDATED (1) - check these yourself:\n  Gamma Card -- Aug 16, 2026 -- Gamma Bank\n\nAccounts: 6 (5 from bridges, 1 manual). Before this update: 7.\nDashboard rebuilt: 6 accounts listed.",
+    "Update everything complete :: NOT UPDATED (1) - check these yourself:\n  Gamma Card -- Aug 16, 2026 -- Gamma Bank\n\nAccounts: 6 (5 from bridges, 1 manual).\nRetired ids ignored: 1 (the bridges still send it).\nDashboard rebuilt: 6 accounts listed."
+  ],
+  "mails": []
+}

@@ -1,0 +1,29 @@
+# Secrets / credentials — NEVER commit these
+*.key.json
+*service-account*.json
+*credentials*.json
+token.json
+.secrets/
+.clasprc.json
+
+# clasp credentials (NEVER commit)
+.clasprc.json
+
+# clasp project pointer: holds the scriptId (not a secret, but kept local so the
+# script binding isn't published). Remove this line if you want to version it.
+.clasp.json
+
+# Cursor MCP config may contain server tokens/credentials
+.cursor/mcp.json
+
+# Node
+node_modules/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+
+# Local session handoff for Claude (Cowork / Claude Code).
+# Not committed: contains working notes and personal context, and it changes
+# every session. CLAUDE.md is committed and degrades gracefully without it.
+HANDOFF.md

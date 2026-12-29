@@ -1,0 +1,7 @@
+# The same line endings on every computer.
+#
+# The checks refuse stray characters in the code, and a Windows line ending
+# (carriage return) is one of them. Without this file, Git on Windows can turn
+# every file into Windows line endings when you check it out, and the checks
+# would then fail on your machine while passing on GitHub.
+* text=auto eol=lf

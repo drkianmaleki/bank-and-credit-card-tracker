@@ -1,0 +1,53 @@
+{
+  "scenario": "update, first, one new account",
+  "tabs": {
+    "Accounts": [
+      ["account_note","nickname","type","person","category","apr","credit_limit","link","include","balance","institution","account_name","bridge_status","last_updated","account_id"],
+      ["main account","Alpha Checking","Checking","Jude","Daily",0.02,"","alpha.example/login",true,1250.5,"Alpha Bank","CHECKING (1111)","=IF(TODAY()-DATE(2026,11,28)>1,\"Error\",\"\")","2026-11-28T10:00:00.000Z","ACT-alpha-chk"],
+      ["","Alpha Savings","Savings","Jude","","","","",true,5000,"Alpha Bank","SAVINGS (2222)","=IF(TODAY()-DATE(2026,11,28)>1,\"Error\",\"\")","2026-11-28T10:00:00.000Z","ACT-alpha-sav"],
+      ["","Beta Card","Credit card","Lorena","","",5000,"",true,-260.75,"Beta Credit Union","REWARDS VISA (3333)","=IF(TODAY()-DATE(2026,11,28)>1,\"Error\",\"\")","2026-11-28T10:00:00.000Z","ACT-beta-card"],
+      ["","Gamma Card","Credit card","Jude","","","","",true,-870,"Gamma Bank","CASH BACK (4444)","=IF(TODAY()-DATE(2026,8,16)>1,\"Error\",\"\")","2026-08-16T15:00:00.000Z","ACT-gamma-card"],
+      ["","Rent","Other","House","","","","",true,-1500,"The Landlord","","M","2026-07-07T12:00:00.000Z","manual-0001"],
+      ["","","","","","","","",true,77,"New Bank","NEW CHK (7777)","=IF(TODAY()-DATE(2026,11,28)>1,\"Error\",\"\")","2026-11-28T10:00:00.000Z","ACT-new-1"]
+    ],
+    "Balance": [
+      ["date","account_id","account_name","balance"],
+      ["2026-11-01T14:00:00.000Z","ACT-alpha-chk","CHECKING (1111)",1000],
+      ["2026-11-01T14:00:00.000Z","ACT-gamma-card","CASH BACK (4444)",-870],
+      ["2026-11-28T14:00:00.000Z","ACT-alpha-chk","CHECKING (1111)",1250.5],
+      ["2026-11-28T14:00:00.000Z","ACT-alpha-sav","SAVINGS (2222)",5000],
+      ["2026-11-28T14:00:00.000Z","ACT-beta-card","REWARDS VISA (3333)",-260.75],
+      ["2026-11-28T14:00:00.000Z","ACT-new-1","NEW CHK (7777)",77]
+    ],
+    "Dashboard": [
+      ["","","","","","","","Budget",4000],
+      ["","","","","","","","Total Planned","=SUM(I7:I11)"],
+      ["","","","","","","","Remaining","=I1-I2"],
+      [],
+      [],
+      ["Bridge status","Nickname","Person","Type","limit (apr)","Min payment","Statement Balance","Balance","Planned","Institution","account_id","Note","Extra"],
+      ["=IF(TODAY()-DATE(2026,11,28)>1,\"Error\",\"\")","Alpha Checking","Jude","Checking","(2%)","","",1200.5,"","Alpha Bank","ACT-alpha-chk","main account"],
+      ["=IF(TODAY()-DATE(2026,8,16)>1,\"Error\",\"\")","Gamma Card","Jude","Credit card","","","",-870,"","Gamma Bank","ACT-gamma-card"],
+      ["=IF(TODAY()-DATE(2026,11,27)>1,\"Error\",\"\")","Beta Card","Lorena","Credit card","5,000","","",-250.75,"","Beta Credit Union","ACT-beta-card"],
+      ["M","Rent","House","Other","","","",-1500,"","The Landlord","manual-0001"],
+      ["=IF(TODAY()-DATE(2026,11,28)>1,\"Error\",\"\")","Alpha Savings","Jude","Savings","","","",5000,"","Alpha Bank","ACT-alpha-sav"]
+    ],
+    "Transaction": [
+      ["posted","nickname","amount","description","payee","memo","pending","account_id","transaction_id"],
+      ["2026-11-01T17:00:00.000Z","Alpha Checking",-9,"Old purchase","","",false,"ACT-alpha-chk","TRN-old"],
+      ["2026-11-20T18:00:00.000Z","Alpha Checking",-5,"Coffee","","",false,"ACT-alpha-chk","TRN-1"],
+      ["2026-11-26T18:00:00.000Z","Alpha Checking",-42.1,"Groceries","","",false,"ACT-alpha-chk","TRN-2"],
+      ["2026-11-27T12:00:00.000Z","Beta Card",-10,"Streaming","","",false,"ACT-beta-card","TRN-3"],
+      ["2026-11-27T12:00:00.000Z"," >>NEW CHK (7777)",-3,"Snack","","",false,"ACT-new-1","TRN-N1"]
+    ]
+  },
+  "books": {},
+  "props": {
+    "ACCOUNTS_BASELINE": "1",
+    "ACCOUNTS_BASELINE_0": "{\"at\":\"2026-11-28T14:00:00.000Z\",\"rows\":[[\"ACT-alpha-chk\",\"Alpha Checking\"],[\"ACT-alpha-sav\",\"Alpha Savings\"],[\"ACT-beta-card\",\"Beta Card\"],[\"ACT-gamma-card\",\"Gamma Card\"],[\"manual-0001\",\"Rent\"],[\"ACT-new-1\",\"NEW CHK (7777)\"]]}",
+    "SIMPLEFIN_BRIDGES": "[{\"id\":\"b1\",\"host\":\"bridge.test\",\"added\":\"\",\"accounts\":5,\"lastOk\":\"2026-11-28T14:00:00.000Z\"}]",
+    "SIMPLEFIN_URL_b1": "https://testuser:testpass@bridge.test/simplefin"
+  },
+  "alerts": [],
+  "mails": []
+}

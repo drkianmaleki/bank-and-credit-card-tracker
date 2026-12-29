@@ -1,0 +1,8 @@
+# Files that must never be pushed to Apps Script.
+# scripts/ holds local dev tooling that uses Node APIs; it would break there.
+scripts/**
+node_modules/**
+# GitHub workflows and templates are not Apps Script code.
+.github/**
+# Local git hooks are not Apps Script code.
+.githooks/**

@@ -1,0 +1,29 @@
+{
+  "lines": 93.4,
+  "functions": 94.7,
+  "files": {
+    "AccountChecks.js": 99.3,
+    "AccountMerge.js": 98.2,
+    "AccountsSync.js": 98,
+    "Archive.js": 97.1,
+    "BalanceHistory.js": 100,
+    "Config.js": 100,
+    "ConfigSheet.js": 100,
+    "Dashboard.js": 99.4,
+    "Freshness.js": 100,
+    "Menu.js": 75.5,
+    "MonthlyJob.js": 100,
+    "Plots.js": 59.8,
+    "Reports.js": 100,
+    "RetiredIds.js": 99.5,
+    "Schema.js": 92.1,
+    "SimpleFinClient.js": 94.3,
+    "Subscriptions.js": 100,
+    "Sync.js": 100,
+    "TransactionsSync.js": 100,
+    "Triggers.js": 100,
+    "UpdateLog.js": 100,
+    "UpdateReport.js": 100,
+    "Utils.js": 90.1
+  }
+}
